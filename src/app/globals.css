@@ -3,29 +3,23 @@
 @custom-variant dark (&:is(.dark, .dark *));
 
 /**
- * Global Tailwind Theme Overrides
- * Customizes colors and font families for the project.
+ * Design System Theme
+ * Defines global color variables and typography for both light and dark modes.
  */
 @theme {
-  /* Dynamic Color Palette */
-  --color-background: #ffffff;
-  --color-surface: #f7f9fb;
-  --color-surface-highlight: #edf2f7;
-  --color-primary: #0891b2;
-  --color-secondary: #9333ea;
-  --color-text: #0f172a;
-  --color-text-secondary: #64748b;
-  --color-border: rgba(0, 0, 0, 0.05);
+  --color-background: #fafafa;
+  --color-surface: #f7f7f7;
+  --color-surface-highlight: #f0f0f0;
+  --color-surface-highlight-hover: #e0e0e0;
+  --color-primary: #1d4ed8;
+  --color-text: #171717;
+  --color-text-secondary: #525252;
+  --color-border: #e5e5e5;
 
-  /* Font Configurations */
   --font-geist-sans: var(--font-geist-sans), sans-serif;
   --font-inter: var(--font-inter), monospace;
 }
 
-/**
- * Base Layer Styles
- * Resets and default element behavior.
- */
 @layer base {
   * {
     margin: 0;
@@ -33,28 +27,18 @@
     box-sizing: border-box;
   }
 
-  /* Dark Mode Overrides */
-  html.dark {
+  /* Dark mode overrides using local variable shadowing */
+  html.dark,
+  html.dark * {
     color-scheme: dark;
     --color-background: #131313;
     --color-surface: #1c1b1b;
-    --color-surface-highlight: #3a3939;
-    --color-primary: #00ffff;
-    --color-secondary: #a855f7;
-    --color-text: #ffffff;
-    --color-text-secondary: #a1a1aa;
-    --color-border: rgba(255, 255, 255, 0.05);
-  }
-
-  html.dark * {
-    --color-background: #131313;
-    --color-surface: #1c1b1b;
-    --color-surface-highlight: #3a3939;
-    --color-primary: #00ffff;
-    --color-secondary: #a855f7;
-    --color-text: #ffffff;
-    --color-text-secondary: #a1a1aa;
-    --color-border: rgba(255, 255, 255, 0.05);
+    --color-surface-highlight: #262626;
+    --color-surface-highlight-hover: #3d3d3d;
+    --color-primary: #2196f3;
+    --color-text: #e2e2e2;
+    --color-text-secondary: #a3a3a3;
+    --color-border: #2e2e2e;
   }
 
   html,
@@ -71,8 +55,7 @@
 }
 
 /**
- * Base Layer Styles
- * Resets and default element behavior.
+ * Global element resets and foundational utility styles.
  */
 canvas,
 svg {
